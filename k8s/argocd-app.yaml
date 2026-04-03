@@ -12,7 +12,7 @@ spec:
   project: default
 
   source:
-    repoURL: https://github.com/Portfolio-jaime/bills-app.git
+    repoURL: https://github.com/Portfolio-jaime/bills-app-dev.git
     targetRevision: main
     path: k8s
     directory:
