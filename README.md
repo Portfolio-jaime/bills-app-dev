@@ -263,7 +263,63 @@ Full interactive docs: **http://localhost:3002/api/docs**
 
 ---
 
-## 🗺 Roadmap
+## �️ Development with Devcontainer + ArgoCD (Recommended)
+
+For isolated development without affecting your local machine, use VS Code Dev Containers + Kind cluster with ArgoCD for GitOps.
+
+### Prerequisites
+
+- VS Code with `ms-vscode-remote.remote-containers` extension
+- Docker Desktop running
+
+### 1 — Open in Dev Container
+
+1. Open `bills-app-dev/` in VS Code
+2. When prompted, click "Reopen in Container" (or `Ctrl+Shift+P` > "Dev Containers: Reopen in Container")
+3. Wait for setup (installs Node.js 20, pnpm, Docker, kubectl, etc.)
+
+### 2 — Setup Kind Cluster + ArgoCD
+
+Inside the dev container terminal:
+
+```bash
+chmod +x scripts/setup-kind-argocd.sh
+./scripts/setup-kind-argocd.sh
+```
+
+This creates:
+- Kind cluster named `bills-dev`
+- ArgoCD installed in `argocd` namespace
+- Port forward to `https://localhost:8080` (admin/admin-password)
+
+### 3 — Configure ArgoCD App
+
+In ArgoCD UI:
+1. Login with admin credentials
+2. Create new App:
+   - **App Name**: bills-app
+   - **Project**: default
+   - **Source**: Git (your repo URL) + Path: `k8s/`
+   - **Destination**: `https://kubernetes.default.svc` + Namespace: `bills`
+3. Sync the app
+
+### 4 — Develop & Deploy
+
+- **Local dev**: `pnpm dev` (hot reload in container)
+- **Build images**: `pnpm build` then `docker build` (loaded into kind)
+- **GitOps deploy**: Push to main branch → ArgoCD auto-syncs
+
+### CI/CD Integration
+
+GitHub Actions workflow (`.github/workflows/ci-cd.yml`) handles:
+- Lint/Typecheck
+- Build Docker images
+- Push to DockerHub
+- (Optional: Trigger ArgoCD sync via webhook)
+
+---
+
+## �🗺 Roadmap
 
 | ID | Name | Status |
 |---|---|---|

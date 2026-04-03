@@ -1,0 +1,39 @@
+# Development values override
+namespace: bills
+
+replicaCount:
+  api: 1
+  web: 1
+
+api:
+  environment:
+    NODE_ENV: development
+    LOG_LEVEL: debug
+  resources:
+    requests:
+      cpu: 50m
+      memory: 128Mi
+    limits:
+      cpu: 200m
+      memory: 256Mi
+
+web:
+  environment:
+    NEXT_PUBLIC_API_URL: http://localhost:3002/api/v1
+
+ingress:
+  enabled: true
+  className: nginx
+  hosts:
+    - host: localhost
+      paths:
+        - path: /
+          pathType: Prefix
+          backend: web
+        - path: /api
+          pathType: Prefix
+          backend: api
+
+persistence:
+  enabled: true
+  storageClass: "standard"

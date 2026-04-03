@@ -1,0 +1,7 @@
+.git
+.gitignore
+*.tar.gz
+*.swp
+*.swo
+*~
+.DS_Store

@@ -1,0 +1,117 @@
+# Default values for bills-app Helm chart
+# This is a YAML-formatted file.
+
+namespace: bills
+
+# Docker images
+image:
+  registry: jaimehenao8126
+  api:
+    repository: bills-api
+    tag: latest
+    pullPolicy: IfNotPresent
+  web:
+    repository: bills-web
+    tag: latest
+    pullPolicy: IfNotPresent
+
+# Replicas
+replicaCount:
+  api: 1
+  web: 1
+
+# API Service
+api:
+  name: bills-api
+  port: 3002
+  service:
+    type: ClusterIP
+    port: 3002
+  resources:
+    requests:
+      cpu: 100m
+      memory: 256Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
+  environment:
+    NODE_ENV: production
+    PORT: 3002
+    LOG_LEVEL: info
+    JWT_SECRET: "change-me-in-production-must-be-32-chars-minimum"
+
+# Web Service
+web:
+  name: bills-web
+  port: 3000
+  service:
+    type: ClusterIP
+    port: 3000
+  resources:
+    requests:
+      cpu: 100m
+      memory: 256Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
+  environment:
+    NEXT_PUBLIC_API_URL: http://bills-api:3002/api/v1
+    NEXTAUTH_SECRET: "change-me-in-production-must-be-at-least-32-chars"
+
+# PostgreSQL
+postgres:
+  enabled: true
+  image:
+    repository: postgres
+    tag: "16-alpine"
+  port: 5432
+  container:
+    port: 5432
+  storage:
+    size: 5Gi
+  environment:
+    POSTGRES_USER: bills
+    POSTGRES_PASSWORD: "change-me-in-production"
+    POSTGRES_DB: bills_db
+
+# Redis
+redis:
+  enabled: true
+  image:
+    repository: redis
+    tag: "7-alpine"
+  port: 6379
+  container:
+  environment:
+    REDIS_PASSWORD: "change-me-in-production"
+    port: 6379
+  storage:
+    size: 1Gi
+
+# Ingress
+ingress:
+  enabled: true
+  className: nginx
+  annotations:
+    cert-manager.io/cluster-issuer: "letsencrypt-prod"
+  hosts:
+    - host: bills.local
+      paths:
+        - path: /
+          pathType: Prefix
+          backend: web
+        - path: /api
+          pathType: Prefix
+          backend: api
+  tls: []
+
+# Persistent Volumes
+persistence:
+  enabled: true
+  storageClass: "standard"
+  postgres:
+    size: 5Gi
+    accessMode: ReadWriteOnce
+  redis:
+    size: 1Gi
+    accessMode: ReadWriteOnce

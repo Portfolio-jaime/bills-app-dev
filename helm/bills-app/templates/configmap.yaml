@@ -1,0 +1,24 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "bills-app.fullname" . }}-api-config
+  namespace: {{ .Values.namespace }}
+  labels:
+    {{- include "bills-app.labels" . | nindent 4 }}
+data:
+  NODE_ENV: {{ .Values.api.environment.NODE_ENV | quote }}
+  PORT: {{ .Values.api.environment.PORT | quote }}
+  LOG_LEVEL: {{ .Values.api.environment.LOG_LEVEL | quote }}
+  DATABASE_URL: "postgresql://{{ .Values.postgres.environment.POSTGRES_USER }}:$(DB_PASSWORD)@bills-postgres:5432/{{ .Values.postgres.environment.POSTGRES_DB }}"
+  REDIS_URL: "redis://:$(REDIS_PASSWORD)@bills-redis:6379"
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "bills-app.fullname" . }}-web-config
+  namespace: {{ .Values.namespace }}
+  labels:
+    {{- include "bills-app.labels" . | nindent 4 }}
+data:
+  NEXT_PUBLIC_API_URL: {{ .Values.web.environment.NEXT_PUBLIC_API_URL | quote }}
+  NEXTAUTH_URL: "http://localhost:3000"

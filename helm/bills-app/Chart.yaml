@@ -1,0 +1,13 @@
+apiVersion: v2
+name: bills-app
+description: Personal finance dashboard with NestJS API + Next.js Web
+type: application
+version: 0.1.0
+appVersion: "0.1.0"
+keywords:
+  - bills
+  - finance
+  - dashboard
+maintainers:
+  - name: Portfolio Jaime
+    email: jaime@example.com
