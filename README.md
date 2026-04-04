@@ -291,7 +291,9 @@ This creates:
 - Kind cluster named `bills-dev`
 - ArgoCD installed in `argocd` namespace
 - NGINX Ingress controller installed
-- ArgoCD exposed at http://localhost (admin/admin-password)
+- ArgoCD exposed at http://argocd.local (admin/admin-password)
+
+> Add `127.0.0.1 argocd.local` to your `/etc/hosts` if the hostname does not resolve.
 
 ### 3 — Configure ArgoCD App
 
