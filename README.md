@@ -290,7 +290,8 @@ chmod +x scripts/setup-kind-argocd.sh
 This creates:
 - Kind cluster named `bills-dev`
 - ArgoCD installed in `argocd` namespace
-- Port forward to `https://localhost:8080` (admin/admin-password)
+- NGINX Ingress controller installed
+- ArgoCD exposed at http://localhost (admin/admin-password)
 
 ### 3 — Configure ArgoCD App
 
